@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi gatita? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        /* Página Principal */
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        /* Video Background */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .main-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #fff;
+            text-shadow:
+                0 0 10px rgba(255, 105, 180, 0.8),
+                0 0 20px rgba(255, 105, 180, 0.6),
+                0 0 30px rgba(255, 105, 180, 0.4),
+                2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            animation: pulse 2s ease-in-out infinite;
+            line-height: 1.3;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .heart-decoration {
+            font-size: 2rem;
+            color: #ff6b9d;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 150px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            box-shadow:
+                0 4px 15px rgba(255, 107, 157, 0.4),
+                0 0 30px rgba(255, 107, 157, 0.2);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow:
+                0 8px 25px rgba(255, 107, 157, 0.5),
+                0 0 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-no:hover {
+            opacity: 0.7;
+            transform: translateY(-2px);
+        }
+
+        /* Si Page */
+        .love-message {
+            font-family: 'Parisienne', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: #fff;
+            text-shadow:
+                0 0 10px rgba(255, 215, 0, 0.8),
+                0 0 20px rgba(255, 105, 180, 0.6),
+                0 0 40px rgba(255, 105, 180, 0.4),
+                3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+            animation-delay: 0.5s;
+        }
+
+        .love-quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ffd700;
+            text-shadow:
+                0 0 10px rgba(255, 215, 0, 0.6),
+                0 0 20px rgba(255, 105, 180, 0.4);
+            margin-top: 30px;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+            animation-delay: 1s;
+        }
+
+        .heart-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Email footer */
+        .email-footer {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .email-footer a {
+            color: rgba(255, 182, 193, 0.9);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .email-footer a:hover {
+            color: #ff6b9d;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .buttons-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 12px 40px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Página Principal -->
+    <div id="mainPage" class="page">
+        <div class="video-background">
+            <video id="mainVideo" autoplay loop muted playsinline>
+                <source src="videos/video-inicio.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="floating-hearts" id="floatingHearts1"></div>
+
+        <div class="content">
+            <h1 class="main-text">
+                💕 ¿Quieres ser mi gatita? 💕<br>
+                <span class="heart-decoration">¿Sí o no?</span>
+            </h1>
+
+            <div class="buttons-container">
+                <button class="btn btn-yes" onclick="showYesPage()">
+                    💖 ¡Sí!
+                </button>
+                <button class="btn btn-no" onclick="showNoMessage()">
+                    No...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página de Respuesta Positiva -->
+    <div id="yesPage" class="page hidden">
+        <div class="video-background">
+            <video id="yesVideo" autoplay loop playsinline>
+                <source src="videos/video-si.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="heart-rain" id="heartRain"></div>
+        <div class="floating-hearts" id="floatingHearts2"></div>
+
+        <div class="content">
+            <h1 class="love-message">
+                💝 ¡Sabías que ibas a decir que sí! 💝
+            </h1>
+
+            <p class="love-quote">
+                Te amo ❤️‍🔥❤️‍🔥❤️‍🔥
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer con correo -->
+    <div class="email-footer">
+        💌 Contacto: <a href="mailto:demiathviadero@gmail.com">demiathviadero@gmail.com</a>
+    </div>
+
+    <script>
+        // Configurar volumen del video de "sí" al 60%
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesVideo = document.getElementById('yesVideo');
+            if (yesVideo) {
+                yesVideo.volume = 0.6; // Audio al 60%
+            }
+
+            // Crear corazones flotantes en la página principal
+            createFloatingHearts('floatingHearts1');
+        });
+
+        function showYesPage() {
+            const mainPage = document.getElementById('mainPage');
+            const yesPage = document.getElementById('yesPage');
+            const yesVideo = document.getElementById('yesVideo');
+
+            // Asegurar que el video tenga el volumen correcto
+            yesVideo.volume = 0.6;
+
+            // Ocultar página principal y mostrar página del "sí"
+            mainPage.classList.add('hidden');
+
+            setTimeout(() => {
+                yesPage.classList.remove('hidden');
+
+                // Reproducir video con audio después de la interacción del usuario
+                yesVideo.play()
+                    .then(() => {
+                        console.log('Audio reproduciéndose correctamente');
+                    })
+                    .catch(error => {
+                        console.log('Autoplay con audio bloqueado, intentando con muted primero');
+                        // Si falla, intentamosmutear y desmutear para forzar la reproducción
+                        yesVideo.muted = false;
+                        yesVideo.play().catch(e => console.log('Error:', e));
+                    });
+
+                createHeartRain();
+                createFloatingHearts('floatingHearts2');
+            }, 300);
+        }
+
+        function showNoMessage() {
+            const btn = document.querySelector('.btn-no');
+            btn.textContent = '¿Estás segura? 😢';
+            btn.style.transform = 'translateY(-2px)';
+
+            setTimeout(() => {
+                btn.textContent = 'Piénsalo de nuevo... 🥺';
+            }, 1500);
+
+            setTimeout(() => {
+                btn.textContent = '¡Por favor! 🙏';
+            }, 3000);
+        }
+
+        function createHeartRain() {
+            const heartRain = document.getElementById('heartRain');
+            const hearts = ['💕', '💖', '💗', '💝', '❤️', '💘', '💓', '💞', '♥️', '🩷', '🤍'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('span');
+                    heart.className = 'falling-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    heartRain.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 200);
+            }
+
+            // Continuar creando corazones
+            setInterval(() => {
+                const heart = document.createElement('span');
+                heart.className = 'falling-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                heartRain.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 6000);
+            }, 500);
+        }
+
+        function createFloatingHearts(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const hearts = ['💕', '💖', '💗', '💝', '❤️', '🩷'];
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
